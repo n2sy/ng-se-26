@@ -42,8 +42,12 @@ export const myroutes: Routes = [
             import('./products/home-products/home-products').then((c) => c.HomeProducts),
     },
     {
-        path: 'servers',
+        path: 'manage-servers',
         loadComponent: () => import('./manage-servers/manage-servers').then((c) => c.ManageServers),
+    },
+    {
+        path: 'servers',
+        loadChildren: () => import("./sub/sub-module").then(m => m.SubModule)
     },
     {
         path: 'not-found',
