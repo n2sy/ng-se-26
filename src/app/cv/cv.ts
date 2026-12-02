@@ -6,10 +6,11 @@ import { First } from '../services/first';
 import { GestionCandidats } from '../services/gestion-candidats';
 import { Recrues } from '../recrues/recrues';
 import { GestionRecrues } from '../services/gestion-recrues';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
     selector: 'app-cv',
-    imports: [Liste, Details, Recrues],
+    imports: [Liste, Details, Recrues, RouterOutlet],
     templateUrl: './cv.html',
     styleUrl: './cv.css',
     providers: [First, GestionRecrues]
