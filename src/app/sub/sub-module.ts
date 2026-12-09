@@ -5,10 +5,11 @@ import { InfoServer } from './info-server/info-server';
 import { EditServer } from './edit-server/edit-server';
 import { GestionServers } from './gestion-servers';
 import { SUB_ROUTING } from './sub.routing';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
     declarations: [ListServers, InfoServer, EditServer],
-    imports: [CommonModule, SUB_ROUTING],
+    imports: [CommonModule, SUB_ROUTING, FormsModule],
     // providers: []
 })
 export class SubModule { }

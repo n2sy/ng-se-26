@@ -1,1 +1,8 @@
-<p>info-server works!</p>
+<h3>{{ oneServer.name }}</h3>
+<hr />
+<p>This server is {{ oneServer.status }}</p>
+<button routerLink="update" [disabled]="disableEditButton()" class="btn btn-info">Editer</button>
+<br />
+@if (disableEditButton()) {
+  <i>Impossible d'éditer ce serveur</i>
+}
