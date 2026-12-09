@@ -8,8 +8,8 @@ export const myroutes: Routes = [
     //Version 3 avec children
     { path: '', loadComponent: () => import('./accueil/accueil').then((c) => c.Accueil) },
     {
-        path: 'cv', loadComponent: () => import('./cv/cv').then((c) => c.Cv), children: [
-            // { path: '',  },
+        path: 'cv', children: [
+            { path: '', loadComponent: () => import('./cv/cv').then((c) => c.Cv) },
             {
                 path: 'add',
                 loadComponent: () => import('./add/add').then((c) => c.Add),
@@ -50,6 +50,10 @@ export const myroutes: Routes = [
         loadChildren: () => import("./sub/sub-module").then(m => m.SubModule)
     },
     {
+        path: 'login',
+        loadComponent: () => import("./login/login").then(m => m.Login)
+    },
+    {
         path: 'not-found',
         loadComponent: () => import('./not-found/not-found').then((c) => c.NotFound),
     },
@@ -60,8 +64,7 @@ export const myroutes: Routes = [
     //Version 2 avec children
     // { path: '', loadComponent: () => import('./accueil/accueil').then((c) => c.Accueil) },
     // {
-    //     path: 'cv', children: [
-    //         { path: '', loadComponent: () => import('./cv/cv').then((c) => c.Cv) },
+    //     path: 'cv',loadComponent: () => import('./cv/cv').then((c) => c.Cv), children: [
     //         {
     //             path: 'add',
     //             loadComponent: () => import('./add/add').then((c) => c.Add),
